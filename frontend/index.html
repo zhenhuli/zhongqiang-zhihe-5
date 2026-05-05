@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>在线直播弹幕系统</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- 登录/进入直播间页面 -->
+        <div id="login-page" class="page active">
+            <div class="login-container">
+                <h1>在线直播弹幕系统</h1>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="room-id">直播间ID:</label>
+                        <input type="text" id="room-id" name="room-id" value="1001" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="nickname">昵称:</label>
+                        <input type="text" id="nickname" name="nickname" placeholder="请输入您的昵称" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="level">等级 (0-7):</label>
+                        <input type="number" id="level" name="level" min="0" max="7" value="1">
+                    </div>
+                    <button type="submit" class="btn btn-primary">进入直播间</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- 直播间页面 -->
+        <div id="room-page" class="page">
+            <div class="room-container">
+                <!-- 顶部信息栏 -->
+                <div class="room-header">
+                    <div class="room-info">
+                        <h2 id="room-title">直播间: <span id="room-id-display"></span></h2>
+                        <div class="online-info">
+                            <span id="online-count">在线人数: 0</span>
+                        </div>
+                    </div>
+                    <div class="user-info">
+                        <span id="user-nickname"></span>
+                        <span id="user-level"></span>
+                        <button id="block-toggle-btn" class="btn btn-small">屏蔽设置</button>
+                        <button id="leave-btn" class="btn btn-small btn-danger">离开</button>
+                    </div>
+                </div>
+
+                <!-- 主内容区 -->
+                <div class="main-content">
+                    <!-- 视频/直播区域 -->
+                    <div class="video-container">
+                        <div class="video-placeholder">
+                            <h3>直播画面区域</h3>
+                            <p>这里是直播视频播放区域</p>
+                        </div>
+
+                        <!-- 弹幕层 -->
+                        <div id="danmaku-layer" class="danmaku-layer"></div>
+                    </div>
+
+                    <!-- 右侧聊天区 -->
+                    <div class="chat-container">
+                        <div class="chat-header">
+                            <h3>聊天记录</h3>
+                            <div class="chat-controls">
+                                <label>
+                                    <input type="checkbox" id="show-danmaku" checked>
+                                    显示弹幕
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div id="chat-messages" class="chat-messages"></div>
+                    </div>
+                </div>
+
+                <!-- 底部控制栏 -->
+                <div class="control-bar">
+                    <div class="danmaku-input-area">
+                        <input type="text" id="danmaku-input" placeholder="输入弹幕内容..." maxlength="50">
+                        <div class="color-picker">
+                            <label>弹幕颜色:</label>
+                            <div class="color-options" id="color-options">
+                                <div class="color-option" style="background-color: #999999;" data-color="#999999" title="等级0"></div>
+                                <div class="color-option" style="background-color: #333333;" data-color="#333333" title="等级1"></div>
+                                <div class="color-option" style="background-color: #0066cc;" data-color="#0066cc" title="等级2"></div>
+                                <div class="color-option" style="background-color: #009933;" data-color="#009933" title="等级3"></div>
+                                <div class="color-option" style="background-color: #ff9900;" data-color="#ff9900" title="等级4"></div>
+                                <div class="color-option" style="background-color: #ff3333;" data-color="#ff3333" title="等级5"></div>
+                                <div class="color-option" style="background-color: #9933ff;" data-color="#9933ff" title="等级6"></div>
+                                <div class="color-option" style="background-color: #ff3399;" data-color="#ff3399" title="等级7"></div>
+                            </div>
+                        </div>
+                        <button id="send-danmaku-btn" class="btn btn-primary">发送弹幕</button>
+                    </div>
+                </div>
+
+                <!-- 屏蔽设置面板 -->
+                <div id="block-panel" class="block-panel hidden">
+                    <div class="block-panel-header">
+                        <h3>屏蔽设置</h3>
+                        <button id="close-block-panel" class="btn btn-small">关闭</button>
+                    </div>
+                    <div class="blocked-users-list">
+                        <h4>已屏蔽用户:</h4>
+                        <ul id="blocked-users-list"></ul>
+                        <p id="no-blocked-users" class="no-blocked-users">暂无屏蔽用户</p>
+                    </div>
+                    <div class="block-user-input">
+                        <h4>屏蔽用户:</h4>
+                        <input type="text" id="block-user-id" placeholder="输入用户ID">
+                        <button id="block-user-btn" class="btn btn-small">屏蔽</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 系统消息提示 -->
+        <div id="toast" class="toast hidden"></div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
